@@ -198,13 +198,13 @@ window.EVENTS.push(
     name: 'Rocket Baguette — Predator Solo Cup',
     season: 2026,
     kind: 'lan',
-    state: 'live',
+    state: 'done',
     canon: true,
     banner: '/img/Predator_Solo_Cup_2025.png',
-    dates: '24–25 octobre 2026',
+    dates: '22 octobre 2026',
     source: 'https://liquipedia.net/rocketleague/Rocket_Baguette/Predator_Solo_Cup/2026#Results',
-    tally: null,
-    pick: { mine: 'Mawkzy', actual: null },
+    tally: { hit: 3, of: 3 },
+    pick: { mine: 'Mawkzy', actual: 'Mawkzy' },
     stages: [],
     custom: true,
     matches: [
@@ -213,8 +213,8 @@ window.EVENTS.push(
         stage: 'Demi-finales',
         a: 'Mawkzy',
         b: 'GiuK',
-        pick: 'a',      // Ton prono : Mawkzy
-        actual: null,   // Résultat réel pas encore joué
+        pick: 'a',
+        actual: 'a',
         pickedAt: 1761264000000
       },
       {
@@ -222,54 +222,134 @@ window.EVENTS.push(
         stage: 'Demi-finales',
         a: 'rust ez95',
         b: 'Mozzarella',
-        pick: 'b',      // Ton prono : Mozzarella
-        actual: null,
+        pick: 'b',
+        actual: 'b',
         pickedAt: 1761264000000
       },
       {
         id: 'm103',
         stage: 'Finale',
-        a: 'TBD',       // Officiellement pas encore déterminé
+        a: 'TBD',
         b: 'TBD',
-        pick: 'a',      // Ton prono pour la finale
-        actual: null,
+        pick: 'a',
+        actual: 'a',
         pickedAt: 1761265000000
       }
     ]
   },
   {
-    id: 'knockout-series-2026',
-    name: 'KNOCKOUT SERIES',
+    id: 'coupe-de-france-slash-2026',
+    name: 'Coupe de France Slash',
     season: 2026,
-    kind: 'other',
-    state: 'soon',
-    canon: false,
-    banner: '/img/Predator_Solo_Cup_2025.png', // Ou ton logo Knockout
-    dates: '20 octobre – 14 novembre 2026',
-    source: 'https://twitch.tv/fuury_off',
-    tally: null,
+    kind: 'online',
+    state: 'done',
+    canon: true,
+    banner: '/img/cdf.png',
+    dates: '2 – 12 novembre 2026',
+    source: 'https://twitch.tv/rocketbaguette',
+    tally: { hit: 21, of: 33 },
+    pick: { mine: 'Gentle Mates', actual: null },
+    stages: [],
+    custom: true,
+    matches: [
+      /* --- DAY 1 (02 NOV) --- */
+      { id: 'cdf-d1-m1', stage: 'Day 1 (02 Nov)', a: 'Gentle Mates', b: 'Karmine Corp', pick: 'a', actual: 'a', format: 'Bo5' },
+      { id: 'cdf-d1-m2', stage: 'Day 1 (02 Nov)', a: 'Team Vitality', b: 'Ikkaku',      pick: 'a', actual: 'b', format: 'Bo5' },
+      { id: 'cdf-d1-m3', stage: 'Day 1 (02 Nov)', a: 'Karmine Corp',  b: 'Geekay',       pick: 'b', actual: 'a', format: 'Bo5' },
+      { id: 'cdf-d1-m4', stage: 'Day 1 (02 Nov)', a: 'Gentle Mates', b: 'Team Vitality', pick: 'a', actual: 'a', format: 'Bo5' },
+      { id: 'cdf-d1-m5', stage: 'Day 1 (02 Nov)', a: 'Geekay',        b: 'DUMORNAY GOAT', pick: 'a', actual: 'b', format: 'Bo5' },
+
+      /* --- DAY 2 --- */
+      { id: 'cdf-d2-m1', stage: 'Day 2', a: 'Karmine Corp',  b: 'Team Vitality', pick: 'b', actual: 'b', format: 'Bo5' },
+      { id: 'cdf-d2-m2', stage: 'Day 2', a: 'Gentle Mates',  b: 'Ikkaku',        pick: 'a', actual: 'a', format: 'Bo5' },
+      { id: 'cdf-d2-m3', stage: 'Day 2', a: 'Karmine Corp',  b: 'DUMORNAY GOAT', pick: 'a', actual: 'b', format: 'Bo5' },
+      { id: 'cdf-d2-m4', stage: 'Day 2', a: 'Gentle Mates',  b: 'Geekay',        pick: 'a', actual: 'a', format: 'Bo5' },
+      { id: 'cdf-d2-m5', stage: 'Day 2', a: 'Ikkaku',        b: 'DUMORNAY GOAT', pick: 'a', actual: 'a', format: 'Bo5' },
+
+      /* --- DAY 3 --- */
+      { id: 'cdf-d3-m1', stage: 'Day 3', a: 'Geekay',        b: 'Ikkaku',        pick: 'a', actual: 'b', format: 'Bo5' },
+      { id: 'cdf-d3-m2', stage: 'Day 3', a: 'Gentle Mates',  b: 'DUMORNAY GOAT', pick: 'a', actual: 'a', format: 'Bo5' },
+      { id: 'cdf-d3-m3', stage: 'Day 3', a: 'Team Vitality', b: 'Geekay',        pick: 'a', actual: 'a', format: 'Bo5' },
+      { id: 'cdf-d3-m4', stage: 'Day 3', a: 'Karmine Corp',  b: 'Ikkaku',        pick: 'a', actual: 'b', format: 'Bo5' },
+      { id: 'cdf-d3-m5', stage: 'Day 3', a: 'Team Vitality', b: 'DUMORNAY GOAT', pick: 'a', actual: 'a', format: 'Bo5' },
+
+      /* --- DAY 4 --- */
+      { id: 'cdf-d4-m1', stage: 'Day 4', a: 'DUMORNAY GOAT', b: 'Geekay',        pick: 'b', actual: 'b', format: 'Bo5' },
+      { id: 'cdf-d4-m2', stage: 'Day 4', a: 'Team Vitality', b: 'Gentle Mates',  pick: 'b', actual: 'a', format: 'Bo5' },
+      { id: 'cdf-d4-m3', stage: 'Day 4', a: 'Geekay',        b: 'Karmine Corp',  pick: 'a', actual: 'a', format: 'Bo5' },
+      { id: 'cdf-d4-m4', stage: 'Day 4', a: 'Ikkaku',        b: 'Team Vitality', pick: 'b', actual: 'a', format: 'Bo5' },
+      { id: 'cdf-d4-m5', stage: 'Day 4', a: 'Karmine Corp',  b: 'Gentle Mates',  pick: 'b', actual: 'b', format: 'Bo5' },
+
+      /* --- DAY 5 --- */
+      { id: 'cdf-d5-m1', stage: 'Day 5', a: 'DUMORNAY GOAT', b: 'Ikkaku',        pick: 'b', actual: 'b', format: 'Bo5' },
+      { id: 'cdf-d5-m2', stage: 'Day 5', a: 'Geekay',        b: 'Gentle Mates',  pick: 'b', actual: 'b', format: 'Bo5' },
+      { id: 'cdf-d5-m3', stage: 'Day 5', a: 'DUMORNAY GOAT', b: 'Karmine Corp',  pick: 'b', actual: 'a', format: 'Bo5' },
+      { id: 'cdf-d5-m4', stage: 'Day 5', a: 'Ikkaku',        b: 'Gentle Mates',  pick: 'b', actual: 'b', format: 'Bo5' },
+      { id: 'cdf-d5-m5', stage: 'Day 5', a: 'Team Vitality', b: 'Karmine Corp',  pick: 'a', actual: 'a', format: 'Bo5' },
+
+      /* --- DAY 6 --- */
+      { id: 'cdf-d6-m1', stage: 'Day 6', a: 'DUMORNAY GOAT', b: 'Team Vitality', pick: 'b', actual: 'b', format: 'Bo5' },
+      { id: 'cdf-d6-m2', stage: 'Day 6', a: 'Ikkaku',        b: 'Karmine Corp',  pick: 'b', actual: 'a', format: 'Bo5' },
+      { id: 'cdf-d6-m3', stage: 'Day 6', a: 'Geekay',        b: 'Team Vitality', pick: 'b', actual: 'a', format: 'Bo5' },
+      { id: 'cdf-d6-m4', stage: 'Day 6', a: 'DUMORNAY GOAT', b: 'Gentle Mates',  pick: 'b', actual: 'b', format: 'Bo5' },
+      { id: 'cdf-d6-m5', stage: 'Day 6', a: 'Ikkaku',        b: 'Geekay',        pick: 'b', actual: 'a', format: 'Bo5' },
+
+      /* --- PLAYOFFS --- */
+      { id: 'cdf-po-sf1', stage: 'Demi-finales', a: 'Gentle Mates', b: 'Geekay', pick: 'a', actual: 'a', format: 'Bo7' },
+      { id: 'cdf-po-sf2', stage: 'Demi-finales', a: 'Ikkaku', b: 'Team Vitality', pick: 'b', actual: 'b', format: 'Bo7' },
+      { id: 'cdf-po-final', stage: 'Finale', a: 'Gentle Mates', b: 'Team Vitality', pick: 'a', actual: 'a', format: 'Bo7' }
+    ]
+  },
+  {
+    id: "knockout-series-2026",
+    name: "KNOCKOUT SERIES",
+    season: 2026,
+    kind: "online",
+    state: "live",
+    canon: true,
+    banner: "/img/kS.png",
+    dates: "20 octobre – 14 novembre 2026",
+    source: "https://twitch.tv/fuury_off",
+    tally: { hit: 17, of: 23 },
     pick: { mine: null, actual: null },
     stages: [],
     custom: true,
     matches: [
       /* --- SOIRÉE #1 (20 OCT) --- */
-      { id: 'ks-n1-m1', stage: 'Night #1 — Regular', a: 'Contender #5', b: 'Contender #6', pick: null, actual: null, format: 'Bo5' },
-      { id: 'ks-n1-m2', stage: 'Night #1 — Regular', a: 'Contender #3', b: 'Contender #4', pick: null, actual: null, format: 'Bo5' },
-      { id: 'ks-n1-m3', stage: 'Night #1 — Regular', a: 'Contender #1', b: 'Contender #2', pick: null, actual: null, format: 'Bo5' },
-      { id: 'ks-n1-main', stage: 'Night #1 — Main Event', a: 'Champion', b: 'Challenger', pick: null, actual: null, format: 'Bo7' },
+      { id: "ks-n1-m1", stage: "Night #1 (20 Oct)", a: "osaft", b: "prozy", pick: "a", actual: "a", format: "Bo5" },
+      { id: "ks-n1-m2", stage: "Night #1 (20 Oct)", a: "dralii", b: "Atow", pick: "b", actual: "a", format: "Bo5" },
+      { id: "ks-n1-m3", stage: "Night #1 (20 Oct)", "a": "zen", b: "Mawkzy", pick: "a", actual: "a", format: "Bo5" },
+      { id: "ks-n1-main", stage: "Night #1 (20 Oct)", a: "nass", b: "Nwpo", pick: "a", actual: "a", format: "Bo7" },
 
-      /* --- SOIRÉES #2 À #7 (RÉGULIERES) --- */
-      { id: 'ks-n2-main', stage: 'Night #2 (24 Oct)', a: 'Champion', b: 'Challenger', pick: null, actual: null, format: 'Bo7' },
-      { id: 'ks-n3-main', stage: 'Night #3 (27 Oct)', a: 'Champion', b: 'Challenger', pick: null, actual: null, format: 'Bo7' },
-      { id: 'ks-n4-main', stage: 'Night #4 (31 Oct)', a: 'Champion', b: 'Challenger', pick: null, actual: null, format: 'Bo7' },
-      { id: 'ks-n5-main', stage: 'Night #5 (03 Nov)', a: 'Champion', b: 'Challenger', pick: null, actual: null, format: 'Bo7' },
-      { id: 'ks-n6-main', stage: 'Night #6 (07 Nov)', a: 'Champion', b: 'Challenger', pick: null, actual: null, format: 'Bo7' },
-      { id: 'ks-n7-main', stage: 'Night #7 (10 Nov)', a: 'Champion', b: 'Challenger', pick: null, actual: null, format: 'Bo7' },
+      /* --- SOIRÉE #2 (24 OCT) --- */
+      { id: "ks-n2-m1", stage: "Night #2 (24 Oct)", a: "Atow", b: "prozy", pick: "a", actual: "a", format: "Bo5" },
+      { id: "ks-n2-m2", stage: "Night #2 (24 Oct)", a: "Mawkzy", b: "osaft", pick: "a", actual: "a", format: "Bo5" },
+      { id: "ks-n2-m3", stage: "Night #2 (24 Oct)", a: "Nwpo", b: "dralii", pick: "a", actual: "a", format: "Bo5" },
+      { id: "ks-n2-main", stage: "Night #2 (24 Oct)", a: "nass", b: "zen", pick: "b", actual: "a", format: "Bo7" },
 
-      /* --- PLAYOFFS NIGHT #8 (14 NOV) — TOP 4 --- */
-      { id: 'ks-po-sf1', stage: 'Night #8 — Demi-finale 1', a: 'Seed #1', b: 'Seed #4', pick: null, actual: null, format: 'Bo7' },
-      { id: 'ks-po-sf2', stage: 'Night #8 — Demi-finale 2', a: 'Seed #2', b: 'Seed #3', pick: null, actual: null, format: 'Bo7' },
-      { id: 'ks-po-final', stage: 'Night #8 — Grande Finale', a: 'TBD', b: 'TBD', pick: null, actual: null, format: 'Bo7' }
+      /* --- SOIRÉE #3 (27 OCT) --- */
+      { id: "ks-n3-m1", stage: "Night #3 (27 Oct)", a: "osaft", b: "prozy", pick: "a", actual: "a", format: "Bo5" },
+      { id: "ks-n3-m2", stage: "Night #3 (27 Oct)", a: "dralii", b: "Atow", pick: "b", actual: "a", format: "Bo5" },
+      { id: "ks-n3-m3", stage: "Night #3 (27 Oct)", a: "zen", b: "Mawkzy", pick: "a", actual: "a", format: "Bo5" },
+      { id: "ks-n3-main", stage: "Night #3 (27 Oct)", a: "nass", b: "Nwpo", pick: "a", actual: "a", format: "Bo7" },
+
+      /* --- SOIRÉE #4 (31 OCT) --- */
+      { id: "ks-n4-m1", stage: "Night #4 (31 Oct)", a: "Atow", b: "prozy", pick: "a", actual: "a", format: "Bo5" },
+      { id: "ks-n4-m2", stage: "Night #4 (31 Oct)", a: "Mawkzy", b: "osaft", pick: "a", actual: "b", format: "Bo5" },
+      { id: "ks-n4-m3", stage: "Night #4 (31 Oct)", a: "Nwpo", b: "dralii", pick: "a", actual: "a", format: "Bo5" },
+      { id: "ks-n4-main", stage: "Night #4 (31 Oct)", a: "nass", b: "zen", pick: "b", actual: "a", format: "Bo7" },
+
+      /* --- PLAYOFFS NIGHT #8 (14 NOV) --- */
+      /* QUARTS DE FINALE */
+      { id: "ks-po-qf1", stage: "Quarts de finale", a: "nass", b: "prozy", pick: 'a', actual: "a", format: "Bo5" },
+      { id: "ks-po-qf2", stage: "Quarts de finale", a: "osaft", b: "dralii", pick: 'b', actual: "a", format: "Bo5" },
+      { id: "ks-po-qf3", stage: "Quarts de finale", a: "zen", b: "Atow", pick: 'a', actual: "a", format: "Bo5" },
+      { id: "ks-po-qf4", stage: "Quarts de finale", a: "Nwpo", b: "Mawkzy", pick: 'b', actual: "b", format: "Bo5" },
+
+      /* DEMI-FINALES & FINALE */
+      { id: "ks-po-sf1", stage: "Demi-finales", a: "nass", b: "osaft", pick: 'a', actual: 'a', format: "Bo7" },
+      { id: "ks-po-sf2", stage: "Demi-finales", a: "zen", b: "Mawkzy", pick: 'a', actual: 'a', format: "Bo7" },
+      { id: "ks-po-final", stage: "Finale", a: "Nass", b: "zen", pick: 'a', actual: 'a', format: "Bo7" }
     ]
-  },
+  }
 );

@@ -142,7 +142,7 @@ const State = (() => {
 
 /* --------------------------------------------------------------------------
    1bis. ROUTER — routes en #/..., pour des liens partageables et un vrai
-         retour arrière navigateur. Source de vérité : location.hash.
+          retour arrière navigateur. Source de vérité : location.hash.
    -------------------------------------------------------------------------- */
 
 const Router = (() => {
@@ -272,12 +272,9 @@ function isCanon(ev) {
   return ev.canon !== false;
 }
 
+/** Compat (predict.js, etc.) : URL du logo ou null. Le vrai travail est dans Logos (id.js). */
 function logoFor(name) {
-  if (!name) return null;
-  if (TEAM_LOGOS[name]) return TEAM_LOGOS[name];
-  const lower = name.toLowerCase();
-  const key = Object.keys(TEAM_LOGOS).find(k => k.toLowerCase() === lower);
-  return key ? TEAM_LOGOS[key] : null;
+  return Logos.url(name);
 }
 
 /**
@@ -357,8 +354,8 @@ function computeHomeStats() {
     }
 
     if (ev.pick?.mine && ev.pick.mine !== 'TBD') {
-      if (!ev.pick.actual)                        pickPending++;
-      else if (ev.pick.mine === ev.pick.actual)    pickHit++;
+      if (!ev.pick.actual)                         pickPending++;
+      else if (Logos.same(ev.pick.mine, ev.pick.actual)) pickHit++;
       else                                         pickMiss++;
     }
   });
@@ -375,7 +372,7 @@ function computeHomeStats() {
    -------------------------------------------------------------------------- */
 
 const Viewer = (() => {
-  let roll  = [];
+  let roll   = [];
   let cursor = 0;
 
   const el = {
@@ -514,18 +511,16 @@ const Blocks = {
 
     const verdict = !pick.actual
       ? 'pending'
-      : pick.mine === pick.actual ? 'hit' : 'miss';
+      : Logos.same(pick.mine, pick.actual) ? 'hit' : 'miss';
 
-    const mineLogo   = logoFor(pick.mine);
-    const actualLogo = logoFor(pick.actual);
-    const mineImg   = mineLogo   ? `<img src="${escAttr(mineLogo)}" class="pick-logo" alt="" loading="lazy">`   : '';
-    const actualImg = actualLogo ? `<img src="${escAttr(actualLogo)}" class="pick-logo" alt="" loading="lazy">` : '';
+    const mineImg   = Logos.html(pick.mine,   'pick-logo');
+    const actualImg = Logos.html(pick.actual, 'pick-logo');
 
     const actualHTML = pick.actual ? `
       <div class="pick-actual">
         <span class="pick-arrow" aria-hidden="true">→</span>
         <span class="pick-tag">Vainqueur réel</span>
-        <span class="pick-name">${actualImg}${escText(pick.actual)}</span>
+        <span class="pick-name logo-name">${actualImg}${escText(pick.actual)}</span>
       </div>` : '';
 
     return `
@@ -533,7 +528,7 @@ const Blocks = {
         <span class="pick-light" aria-label="Pronostic ${verdict}"></span>
         <div class="pick-mine">
           <span class="pick-tag">Mon pronostic</span>
-          <span class="pick-name">${mineImg}${escText(pick.mine)}</span>
+          <span class="pick-name logo-name">${mineImg}${escText(pick.mine)}</span>
         </div>
         ${actualHTML}
       </div>`;
@@ -565,8 +560,8 @@ const Blocks = {
     const key = `${ev.id}::${stage.id}`;
     shotsIndex.set(key, shots);
 
-    const tagText = ev.state === 'live' ? 'En cours' : 'Résolu';
-    const tagCls  = ev.state === 'live' ? 'is-live' : 'is-done';
+    const tagText = ev.state === 'live' ? 'En cours' : (ev.state === 'online' ? 'En ligne' : 'Résolu');
+    const tagCls  = ev.state === 'live' ? 'is-live' : (ev.state === 'online' ? 'is-online' : 'is-done');
 
     const cards = shots.map((shot, i) => `
       <button type="button" class="shot-card" data-shots-key="${escAttr(key)}" data-shot-index="${i}">
@@ -767,7 +762,7 @@ const Blocks = {
         </div>`;
     }).join('');
 
-    const kindOrder = ['major', 'worlds', 'lan', 'qualifier', 'other'];
+    const kindOrder = ['major', 'worlds', 'lan', 'online', 'qualifier', 'other'];
     const kindRows = kindOrder
       .filter(k => stats.byKind[k])
       .map(kind => {
@@ -949,8 +944,7 @@ const Screen = (() => {
       const ev = State.find(id);
       if (ev) {
         const s = String(ev.season);
-        $('home-panel')?.classList.remove('is-active');
-        $('home-link')?.classList.remove('is-active');
+        $('home-panel')?.classList.remove('is-active');$('home-link')?.classList.remove('is-active');
         document.querySelectorAll('.season-panel').forEach(p =>
           p.classList.toggle('is-active', p.id === `season-${s}`));
         document.querySelectorAll('.season-opt').forEach(b => {
@@ -968,8 +962,7 @@ const Screen = (() => {
 
     goSeason(season) {
       const s = String(season);
-      $('home-panel')?.classList.remove('is-active');
-      $('home-link')?.classList.remove('is-active');
+      $('home-panel')?.classList.remove('is-active');$('home-link')?.classList.remove('is-active');
       document.querySelectorAll('.season-opt').forEach(b => {
         const active = b.dataset.season === s;
         b.classList.toggle('is-active', active);
@@ -992,8 +985,7 @@ const Screen = (() => {
         b.setAttribute('aria-pressed', 'false');
       });
       document.querySelector('.event-item.is-active')?.classList.remove('is-active');
-      $('home-panel')?.classList.add('is-active');
-      $('home-link')?.classList.add('is-active');
+      $('home-panel')?.classList.add('is-active');$('home-link')?.classList.add('is-active');
     },
 
     toggleStage(eid, sid) {
@@ -1176,16 +1168,14 @@ const Drawer = (() => {
 
   function open() {
     $('rail')?.classList.add('is-open');
-    $('rail-backdrop')?.removeAttribute('hidden');
-    $('mobile-toggle')?.setAttribute('aria-expanded', 'true');
+    $('rail-backdrop')?.removeAttribute('hidden');$('mobile-toggle')?.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
   }
 
   function close() {
     if (!isOpen()) return;
     $('rail')?.classList.remove('is-open');
-    $('rail-backdrop')?.setAttribute('hidden', '');
-    $('mobile-toggle')?.setAttribute('aria-expanded', 'false');
+    $('rail-backdrop')?.setAttribute('hidden', '');$('mobile-toggle')?.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
   }
 
@@ -1248,6 +1238,7 @@ const Admin = (() => {
   function formHTML() {
     return `
       <form id="admin-form" class="admin-form">
+        <datalist id="logo-names">${Logos.names().map(n => `<option value="${escAttr(n)}">`).join('')}</datalist>
         <div class="admin-grid">
           <label>Nom de l'événement<input name="name" required placeholder="Esports World Cup 2026"></label>
           <label>Identifiant (id)<input name="id" placeholder="auto-généré depuis le nom"></label>
@@ -1257,6 +1248,7 @@ const Admin = (() => {
               <option value="major">Major</option>
               <option value="worlds">Worlds</option>
               <option value="lan">LAN</option>
+              <option value="online">Online</option>
               <option value="qualifier">Qualifier</option>
               <option value="other">Autre</option>
             </select>
@@ -1265,6 +1257,7 @@ const Admin = (() => {
             <select name="state">
               <option value="soon">À venir</option>
               <option value="live">En cours</option>
+              <option value="online">En ligne</option>
               <option value="done">Terminé</option>
             </select>
           </label>
@@ -1276,8 +1269,14 @@ const Admin = (() => {
           </label>
           <label>Dates<input name="dates" placeholder="12–16 août 2026"></label>
           <label>Bannière<input name="banner" placeholder="/img/xxx.png"></label>
-          <label>Mon pronostic (vainqueur)<input name="pickMine" placeholder="Karmine Corp"></label>
-          <label>Vainqueur réel<input name="pickActual" placeholder="laisser vide si inconnu"></label>
+          <label>Mon pronostic (vainqueur)
+            <span class="pick-field"><span data-logo-preview="pickMine"></span><input name="pickMine" list="logo-names" autocomplete="off" placeholder="Karmine Corp"></span>
+            <small class="logo-hint" data-logo-hint="pickMine"></small>
+          </label>
+          <label>Vainqueur réel
+            <span class="pick-field"><span data-logo-preview="pickActual"></span><input name="pickActual" list="logo-names" autocomplete="off" placeholder="laisser vide si inconnu"></span>
+            <small class="logo-hint" data-logo-hint="pickActual"></small>
+          </label>
           <label>Score juste<input name="tallyHit" type="number" min="0"></label>
           <label>Score total<input name="tallyOf" type="number" min="0"></label>
         </div>
@@ -1305,14 +1304,12 @@ const Admin = (() => {
 
   function open() {
     render();
-    $('admin-modal')?.classList.add('is-open');
-    $('admin-modal')?.setAttribute('aria-hidden', 'false');
+    $('admin-modal')?.classList.add('is-open');$('admin-modal')?.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   }
 
   function close() {
-    $('admin-modal')?.classList.remove('is-open');
-    $('admin-modal')?.setAttribute('aria-hidden', 'true');
+    $('admin-modal')?.classList.remove('is-open');$('admin-modal')?.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
 
@@ -1401,7 +1398,7 @@ const Admin = (() => {
       const action = e.target.closest('[data-action]')?.dataset.action;
       if (!action) return;
 
-      if (action === 'admin-close')       close();
+      if (action === 'admin-close')        close();
       if (action === 'admin-add-stage')   $('admin-stages')?.insertAdjacentHTML('beforeend', stageBlockHTML());
       if (action === 'admin-remove-stage') e.target.closest('[data-stage]')?.remove();
       if (action === 'admin-add-shot')    e.target.closest('[data-stage]')?.querySelector('[data-shots]')
@@ -1409,6 +1406,17 @@ const Admin = (() => {
       if (action === 'admin-remove-shot') e.target.closest('[data-shot]')?.remove();
       if (action === 'admin-generate')    generate();
       if (action === 'admin-copy')        copyOutput();
+    });
+
+    /* Aperçu live du logo sous les champs « pronostic » / « vainqueur réel » */
+    $('admin-modal')?.addEventListener('input', e => {
+      const field = e.target?.name;
+      if (field !== 'pickMine' && field !== 'pickActual') return;
+      const v = e.target.value.trim();
+      const hit = Logos.find(v);
+      document.querySelector(`[data-logo-preview="${field}"]`).innerHTML = Logos.html(v, 'pick-logo');
+      document.querySelector(`[data-logo-hint="${field}"]`).textContent =
+        !v ? '' : hit ? `✓ ${hit.name}` : 'Logo introuvable — vérifie l\'orthographe';
     });
 
     $('admin-modal')?.addEventListener('focusout', e => {
@@ -1451,4 +1459,4 @@ function boot() {
   }
 }
 
-boot();
+Logos.ready.then(boot);
