@@ -25,11 +25,14 @@ window.EVENTS.push(
     state: 'soon',
     banner: '/img/kick-off.png',
     dates: '09–13 décembre 2026',
-    pick: { mine: 'TBD', actual: null },
+    pick: { mine: 'Gentle Mates', actual: null },
     stages: [
-      { id: 'groups', title: 'Groups', shots: [] },
-      { id: 'playoffs', title: 'Playoffs', shots: [] },
-      { id: 'ALL', title: 'ALL', shots: [] },
+      { id: 'playoffs', title: 'Playoffs', shots: [{ src: '/img/Kick-off-lan-2027-UB.png', caption: 'Prédictions Playoffs Upper Bracket', flag: 'Mes prédictions avant le début des playoffs Upper Bracket !' },
+                                                   { src: '/img/Kick-off-lan-2027-LB.png', caption: 'Prédictions Playoffs Lower Bracket', flag: 'Mes prédictions avant le début des playoffs Lower Bracket !' },
+                                                   { src: '/img/Kick-off-lan-2027-Finale.png', caption: 'Prédictions Playoffs Finale', flag: 'Mes prédictions avant le début des playoffs Finale !' },
+                                                   { src: '/img/Copie de RLCS 2027 Club Kick-Off Lan - Main Event.png', caption: 'Prédictions Playoffs Finale', flag: 'Mes prédictions avant le début des playoffs Global!' },] 
+     },
+     { id: 'ALL', title: 'ALL', shots: [] },
     ],
   },
   {

@@ -7,39 +7,49 @@
   <meta name="description" content="Pronostics RLCS d'Oni : résultats, taux de réussite et historique par événement.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#070b18">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/worlds2025.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/img/worlds2025.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
-  <link rel="stylesheet" href="app.css?v=8">
-  <link rel="stylesheet" href="predict.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="app.css?v=13">
+  <link rel="stylesheet" href="predict.css?v=13">
 </head>
 <body>
   <a class="skip" href="#app">Aller au contenu</a>
 
   <div class="shell">
     <aside class="side" aria-label="Navigation du site">
-      <a class="brand" href="#/">Oni<b>RLCS</b></a>
+      <div class="side-head">
+        <a class="brand" href="#/">Oni<b>RLCS</b></a>
+        <p class="brand-sub">Carnet de pronostics</p>
+      </div>
 
-      <div>
-        <p class="side-label">Menu</p>
+      <div class="side-group">
+        <p class="side-label">Navigation</p>
         <nav class="side-nav" aria-label="Principale">
-          <a href="#/" data-nav="home">Accueil</a>
-          <a href="#/history" data-nav="history">Historique</a>
+          <a href="#/" data-nav="home" title="Accueil (Alt+H)">Accueil</a>
+          <a href="#/history" data-nav="history" title="Historique (Alt+Y)">Historique</a>
         </nav>
       </div>
 
-      <div class="side-years">
-        <p class="side-label" id="years-label">Saison</p>
+      <div class="side-group side-years">
+        <p class="side-label" id="years-label">Saisons</p>
         <nav class="years" id="years" aria-labelledby="years-label"></nav>
       </div>
 
-      <p class="legend" aria-label="Légende des couleurs">
-        <span class="lg m">Bleu : mes pronostics</span>
-        <span class="lg r">Orange : résultats officiels</span>
-      </p>
+      <div class="side-foot">
+        <p class="legend" aria-label="Légende des couleurs">
+          <span class="lg m">Bleu · Mes pronostics</span>
+          <span class="lg r">Orange · Résultats officiels</span>
+        </p>
+
+        <div class="side-backup" aria-label="Sauvegarde locale">
+          <button type="button" data-act="export" title="Télécharger mes pronostics en JSON">Exporter</button>
+          <button type="button" data-act="import" title="Restaurer un fichier JSON">Importer</button>
+        </div>
+      </div>
     </aside>
 
     <div class="main">
@@ -47,54 +57,29 @@
     </div>
   </div>
 
+  <input type="file" id="imp" accept="application/json,.json" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="live" class="sr" role="status" aria-live="polite"></div>
+
   <dialog id="lb" aria-label="Aperçu de la capture">
-    <button type="button" class="lb-x" data-act="lb-close" aria-label="Fermer">✕</button>
-    <img alt=""><p></p>
-    <div class="lb-nav"><button type="button" data-act="lb-prev" aria-label="Capture précédente">←</button><button type="button" data-act="lb-next" aria-label="Capture suivante">→</button></div>
+    <div class="lb-box">
+      <button type="button" class="lb-x" data-act="lb-close" aria-label="Fermer">✕</button>
+      <img alt="">
+      <div class="lb-bar">
+        <p></p>
+        <div class="lb-nav">
+          <button type="button" data-act="lb-prev" aria-label="Capture précédente">←</button>
+          <button type="button" data-act="lb-next" aria-label="Capture suivante">→</button>
+        </div>
+      </div>
+    </div>
   </dialog>
-  <noscript><p class="note">JavaScript est requis.</p></noscript>
 
-  <script src="events/2025.js" defer></script>
-  <script src="events/2026.js" defer></script>
-  <script src="events/2027.js" defer></script>
-  <script src="id.js?v=6" defer></script>
-  <script src="engine.js?v=5" defer></script>
-  <script src="app.js?v=6" defer></script>
+  <noscript><p class="note">JavaScript est requis pour afficher les pronostics.</p></noscript>
 
-  <script>
-  /* Sidebar des saisons : liens vers #/season/AAAA, générés depuis EVENTS. */
-  document.addEventListener('DOMContentLoaded', function () {
-    var box = document.getElementById('years');
-    var evs = window.EVENTS || [];
-    var seasons = Array.from(new Set(evs.map(function (e) { return String(e.season); }))).sort().reverse();
-    box.innerHTML = seasons.map(function (y) {
-      var n = evs.filter(function (e) { return String(e.season) === y; }).length;
-      return '<a class="year" href="#/season/' + y + '" data-year="' + y + '">' + y +
-             '<small>' + n + ' événement' + (n > 1 ? 's' : '') + '</small></a>';
-    }).join('');
-
-    function active() {
-      var p = location.hash.split('/');
-      if (p[1] === 'season') return p[2];
-      if (p[1] === 'event') {
-        var ev = evs.filter(function (e) { return e.id === decodeURIComponent(p[2] || ''); })[0];
-        return ev ? String(ev.season) : null;
-      }
-      if (p[1] === 'history') return null;
-      var cur = document.querySelector('#app .tabs[aria-label="Saisons"] a[aria-current="true"]');
-      return cur ? cur.textContent.trim() : null;
-    }
-    function mark() {
-      var y = active();
-      Array.prototype.forEach.call(box.children, function (a) {
-        if (a.getAttribute('data-year') === y) a.setAttribute('aria-current', 'true');
-        else a.removeAttribute('aria-current');
-      });
-    }
-    window.addEventListener('hashchange', mark);
-    mark();
-  });
-  </script>
+  <script src="loader.js?v=13" defer></script>
+  <script src="id.js?v=13" defer></script>
+  <script src="engine.js?v=13" defer></script>
+  <script src="app.js?v=13" defer></script>
 </body>
 </html>
