@@ -45,19 +45,9 @@ window.EVENTS.push(
         title: 'Playoffs',
         shots: [
           {
-            src: '/img/Kick-off-lan-2027-UB.png',
-            caption: 'Prédictions Playoffs Upper Bracket',
-            flag: 'Mes prédictions avant le début des playoffs Upper Bracket !'
-          },
-          {
-            src: '/img/Kick-off-lan-2027-LB.png',
-            caption: 'Prédictions Playoffs Lower Bracket',
-            flag: 'Mes prédictions avant le début des playoffs Lower Bracket !'
-          },
-          {
-            src: '/img/Kick-off-lan-2027-Finale.png',
-            caption: 'Prédictions Playoffs Finale',
-            flag: 'Mes prédictions avant le début des playoffs Finale !'
+            src: '/img/prediKickOffLan.png',
+            caption: 'Prédictions Playoffs Global',
+            flag: 'Mes prédictions avant le début des playoffs globale du tournoi !'
           },
           {
             src: '/img/resultsKickOff2027.png',
@@ -70,11 +60,6 @@ window.EVENTS.push(
         id: 'ALL',
         title: 'Bilan global',
         shots: [
-          {
-            src: '/img/resultsKickOff2027.png',
-            caption: 'Résultats définitifs - Main Event',
-            flag: 'Bilan complet de mes prédictions face aux résultats réels du tournoi.'
-          }
         ]
       }
     ]
